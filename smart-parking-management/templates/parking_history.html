@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <div class="page-eyebrow">🧾 Audit &amp; Billing Logs</div>
+    <h1 class="page-title">Parking Transaction History</h1>
+    <p class="page-subtitle">Complete record of simulated parking exits, C-computed durations, and parking fees stored in SQLite.</p>
+  </div>
+</div>
+
+<div class="kpi-grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-bottom:1.4rem;">
+  <div class="kpi-card">
+    <div class="kpi-label">Total Completed Exits</div>
+    <div id="hist-total-count" class="kpi-value">0</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Cumulative Simulated Revenue</div>
+    <div id="hist-total-rev" class="kpi-value" style="color:#22d3ee;">₹0.00</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Average Stay Duration</div>
+    <div id="hist-avg-dur" class="kpi-value">0 hrs</div>
+  </div>
+</div>
+
+<div class="glass-card" style="margin-bottom:1.4rem;">
+  <div class="form-grid">
+    <div class="form-group">
+      <label for="hist-search">Search Registration or Owner</label>
+      <input id="hist-search" class="form-control" type="text" placeholder="Search transactions..." />
+    </div>
+    <div class="form-group">
+      <label for="hist-type-filter">Filter by Vehicle Type</label>
+      <select id="hist-type-filter" class="form-control">
+        <option value="all">All Vehicle Types</option>
+        <option value="Car">Car</option>
+        <option value="Bike">Bike</option>
+        <option value="Electric Vehicle">Electric Vehicle</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label for="hist-sort">Sort Transactions</label>
+      <select id="hist-sort" class="form-control">
+        <option value="newest">Newest Exit First</option>
+        <option value="oldest">Oldest Exit First</option>
+        <option value="fee_high">Highest Fee First</option>
+        <option value="fee_low">Lowest Fee First</option>
+        <option value="duration_high">Longest Duration First</option>
+      </select>
+    </div>
+  </div>
+</div>
+
+<div class="glass-card">
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Registration No.</th>
+          <th>Vehicle Type</th>
+          <th>Slot</th>
+          <th>Entry Time</th>
+          <th>Exit Time</th>
+          <th>Duration</th>
+          <th>Fee</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="history-table-body">
+        <tr><td colspan="8">Loading transaction history...</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

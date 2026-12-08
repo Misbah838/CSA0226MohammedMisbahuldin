@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <div class="page-eyebrow">🛠️ Facility Control Center</div>
+    <h1 class="page-title">Admin Dashboard</h1>
+    <p class="page-subtitle">Manage parking capacity, fee tariffs, slot reservations, and view system statistics.</p>
+  </div>
+</div>
+
+<!-- Demo Login Gate -->
+<div id="admin-login-section" class="glass-card" style="max-width:520px;margin:1rem auto;">
+  <div class="card-title">Demo Admin Authentication</div>
+  <p class="card-desc">
+    <strong>Academic Notice:</strong> This is a simple demonstration login for the college capstone interface and is not intended as production-grade security.
+  </p>
+  <form id="admin-login-form">
+    <div class="form-group" style="margin-bottom:1rem;">
+      <label for="admin-user">Demo Username</label>
+      <input id="admin-user" class="form-control" type="text" placeholder="admin" required />
+    </div>
+    <div class="form-group" style="margin-bottom:1.25rem;">
+      <label for="admin-pass">Demo Password</label>
+      <input id="admin-pass" class="form-control" type="password" placeholder="smartpark2026" required />
+    </div>
+    <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+      <button type="submit" class="btn btn-primary">Unlock Admin Console</button>
+      <button type="button" id="fill-demo-creds" class="btn btn-secondary">Fill Demo Credentials</button>
+    </div>
+  </form>
+</div>
+
+<!-- Admin Panel -->
+<div id="admin-panel-section" style="display:none;">
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;margin-bottom:1.25rem;">
+    <span class="badge badge-yellow">Demo Admin Session Active (Demonstration Auth Only)</span>
+    <div style="display:flex;gap:0.65rem;">
+      <button id="admin-reset-demo-btn" class="btn btn-warning btn-sm">Reset Demo Data</button>
+      <button id="admin-logout-btn" class="btn btn-secondary btn-sm">Lock Admin</button>
+    </div>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card"><div class="kpi-label">Configured Capacity</div><div id="admin-stat-total" class="kpi-value">--</div></div>
+    <div class="kpi-card"><div class="kpi-label">Available Bays</div><div id="admin-stat-avail" class="kpi-value" style="color:#6ee7b7;">--</div></div>
+    <div class="kpi-card"><div class="kpi-label">Total Exits</div><div id="admin-stat-tx" class="kpi-value">--</div></div>
+    <div class="kpi-card"><div class="kpi-label">Total Revenue</div><div id="admin-stat-rev" class="kpi-value" style="color:#22d3ee;">₹0.00</div></div>
+  </div>
+
+  <div class="two-col" style="margin-bottom:1.5rem;">
+    <div class="glass-card">
+      <div class="card-title">Parking Capacity Management</div>
+      <p class="card-desc">Adjust active slots in the C engine between 30 and 120 slots.</p>
+      <form id="admin-capacity-form" style="display:flex;gap:0.75rem;align-items:flex-end;flex-wrap:wrap;">
+        <div class="form-group" style="flex:1;min-width:160px;">
+          <label for="admin-capacity-input">Total Parking Slots (30–120)</label>
+          <input id="admin-capacity-input" class="form-control" type="number" min="30" max="120" required />
+        </div>
+        <button type="submit" class="btn btn-primary">Update Capacity</button>
+      </form>
+    </div>
+
+    <div class="glass-card">
+      <div class="card-title">Reserve a Specific Slot</div>
+      <p class="card-desc">Calls <code>reserve_slot()</code> in C and persists to SQLite.</p>
+      <form id="admin-reserve-form">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="adm-res-slot">Slot Number</label>
+            <input id="adm-res-slot" class="form-control" type="number" min="1" max="120" value="18" required />
+          </div>
+          <div class="form-group">
+            <label for="adm-res-reg">Vehicle Reg No.</label>
+            <input id="adm-res-reg" class="form-control" type="text" placeholder="MH12VIP01" required />
+          </div>
+          <div class="form-group">
+            <label for="adm-res-type">Vehicle Type</label>
+            <select id="adm-res-type" class="form-control">
+              <option value="Car">Car</option>
+              <option value="Electric Vehicle">Electric Vehicle</option>
+              <option value="Bike">Bike</option>
+            </select>
+          </div>
+        </div>
+        <div style="margin-top:1rem;">
+          <button type="submit" class="btn btn-warning btn-sm">Reserve Slot</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="glass-card" style="margin-bottom:1.5rem;">
+    <div class="card-title">Parking Fee Configuration (₹ INR)</div>
+    <p class="card-desc">Update tariff rules inside the compiled C engine.</p>
+    <form id="admin-fee-form">
+      <div class="form-grid">
+        <div class="form-group"><label for="adm-bike-1">Bike First Hr (₹)</label><input id="adm-bike-1" class="form-control" type="number" step="1" min="0" required /></div>
+        <div class="form-group"><label for="adm-bike-n">Bike Extra Hr (₹)</label><input id="adm-bike-n" class="form-control" type="number" step="1" min="0" required /></div>
+        <div class="form-group"><label for="adm-car-1">Car First Hr (₹)</label><input id="adm-car-1" class="form-control" type="number" step="1" min="0" required /></div>
+        <div class="form-group"><label for="adm-car-n">Car Extra Hr (₹)</label><input id="adm-car-n" class="form-control" type="number" step="1" min="0" required /></div>
+        <div class="form-group"><label for="adm-ev-1">EV First Hr (₹)</label><input id="adm-ev-1" class="form-control" type="number" step="1" min="0" required /></div>
+        <div class="form-group"><label for="adm-ev-n">EV Extra Hr (₹)</label><input id="adm-ev-n" class="form-control" type="number" step="1" min="0" required /></div>
+      </div>
+      <div style="margin-top:1rem;">
+        <button type="submit" class="btn btn-primary btn-sm">Apply New Fee Rates</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="glass-card">
+    <div class="card-title">
+      <span>Slot Reservations Log</span>
+      <div style="display:flex;gap:0.5rem;">
+        <a href="/vehicle-management" class="btn btn-secondary btn-sm">Parking Records</a>
+        <a href="/parking-history" class="btn btn-secondary btn-sm">Transaction History</a>
+      </div>
+    </div>
+    <div class="table-wrap" style="margin-top:0.8rem;">
+      <table>
+        <thead>
+          <tr>
+            <th>Slot</th>
+            <th>Vehicle Reg</th>
+            <th>Type</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="admin-reservations-body">
+          <tr><td colspan="5">Loading reservations...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

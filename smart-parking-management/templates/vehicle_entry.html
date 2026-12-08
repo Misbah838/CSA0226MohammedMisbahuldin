@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <div class="page-eyebrow">🚗 Automated Gate Entry</div>
+    <h1 class="page-title">Vehicle Entry Module</h1>
+    <p class="page-subtitle">Register an incoming vehicle. The C engine validates the registration, prevents duplicates, and allocates the optimal bay.</p>
+  </div>
+  <div style="display:flex;gap:1rem;">
+    <div class="mini-stat" style="padding:0.6rem 1rem;">
+      <div class="label">Available / Total</div>
+      <div id="entry-avail-total" class="val" style="font-size:1.25rem;">-- / --</div>
+    </div>
+    <div class="mini-stat" style="padding:0.6rem 1rem;">
+      <div class="label">Occupancy</div>
+      <div id="entry-occ-pct" class="val" style="font-size:1.25rem;">--%</div>
+    </div>
+  </div>
+</div>
+
+<div class="sim-lane">
+  <div class="sim-road-line"></div>
+  <div id="sim-entry-vehicle" class="sim-vehicle">🚘 Gate Ready — Waiting for Vehicle Entry</div>
+</div>
+
+<div class="two-col">
+  <div class="glass-card">
+    <div class="card-title">Vehicle Check-In Form</div>
+    <p class="card-desc">All fields are checked by <code>vehicle_entry()</code> and <code>allocate_slot()</code> in C.</p>
+
+    <form id="vehicle-entry-form">
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="entry-reg-no">Vehicle Registration Number *</label>
+          <input id="entry-reg-no" class="form-control" type="text" placeholder="e.g., MH12AB1234" required />
+        </div>
+        <div class="form-group">
+          <label for="entry-vehicle-type">Vehicle Type *</label>
+          <select id="entry-vehicle-type" class="form-control" required>
+            <option value="Car">Car</option>
+            <option value="Bike">Bike</option>
+            <option value="Electric Vehicle">Electric Vehicle</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="entry-owner">Owner / Driver Name (Optional)</label>
+          <input id="entry-owner" class="form-control" type="text" placeholder="e.g., Aarav Sharma" />
+        </div>
+        <div class="form-group">
+          <label for="entry-category">Parking Category</label>
+          <select id="entry-category" class="form-control">
+            <option value="Standard">Standard</option>
+            <option value="VIP">VIP</option>
+            <option value="Two-Wheeler">Two-Wheeler</option>
+            <option value="EV Charging">EV Charging</option>
+          </select>
+        </div>
+        <div class="form-group" style="grid-column:1 / -1;">
+          <label for="entry-time">Simulated Entry Time (Optional — defaults to current time)</label>
+          <input id="entry-time" class="form-control" type="datetime-local" />
+        </div>
+      </div>
+      <div style="margin-top:1.35rem;display:flex;gap:0.75rem;flex-wrap:wrap;">
+        <button type="submit" class="btn btn-primary">Allocate Slot &amp; Check In</button>
+        <a href="/parking-slots" class="btn btn-secondary">View Live Slot Map</a>
+      </div>
+    </form>
+  </div>
+
+  <div>
+    <div id="entry-result-card" class="glass-card" style="display:none;margin-bottom:1.25rem;"></div>
+
+    <div class="glass-card">
+      <div class="card-title">C Slot Allocation Rules</div>
+      <div class="detail-list" style="margin-top:0.75rem;margin-bottom:0;">
+        <div class="detail-row"><span>1. Reservation Match</span><strong>Honors matching reserved bays first</strong></div>
+        <div class="detail-row"><span>2. EV Priority</span><strong>Allocates EV Charging Zone (#29–#36)</strong></div>
+        <div class="detail-row"><span>3. Bike Priority</span><strong>Allocates Two-Wheeler Zone (#21–#28)</strong></div>
+        <div class="detail-row"><span>4. VIP &amp; Standard</span><strong>VIP (#15–#20) &amp; Standard Zone A (#1–#14)</strong></div>
+        <div class="detail-row"><span>5. Duplicate Guard</span><strong>Rejects already-parked registration numbers</strong></div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

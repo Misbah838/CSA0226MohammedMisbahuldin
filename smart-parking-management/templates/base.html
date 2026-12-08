@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ page_title }} | Smart Parking C Engine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/style.css" />
+  <link rel="stylesheet" href="/static/css/dashboard.css" />
+</head>
+<body data-page="{{ active_page }}">
+  <div class="smart-bg"></div>
+  <div class="smart-grid-overlay"></div>
+  <canvas id="bg-parking-canvas"></canvas>
+
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="/" class="brand">
+        <div class="brand-icon">P</div>
+        <div class="brand-text">
+          SmartPark C
+          <span>Capstone Engine</span>
+        </div>
+      </a>
+
+      <button id="nav-toggle-btn" class="nav-toggle" aria-label="Toggle menu">☰</button>
+
+      <ul id="nav-links" class="nav-links">
+        <li><a href="/" class="{% if active_page == 'home' %}active{% endif %}">Home</a></li>
+        <li><a href="/dashboard" class="{% if active_page == 'dashboard' %}active{% endif %}">Dashboard</a></li>
+        <li><a href="/parking-slots" class="{% if active_page == 'slots' %}active{% endif %}">Slots</a></li>
+        <li><a href="/vehicle-entry" class="{% if active_page == 'entry' %}active{% endif %}">Entry</a></li>
+        <li><a href="/vehicle-exit" class="{% if active_page == 'exit' %}active{% endif %}">Exit &amp; Fee</a></li>
+        <li><a href="/vehicle-management" class="{% if active_page == 'vehicles' %}active{% endif %}">Vehicles</a></li>
+        <li><a href="/parking-history" class="{% if active_page == 'history' %}active{% endif %}">History</a></li>
+        <li><a href="/admin" class="{% if active_page == 'admin' %}active{% endif %}">Admin</a></li>
+      </ul>
+
+      <div class="nav-status" title="Compiled C Shared Library Active">
+        <span class="pulse-dot"></span>
+        C Engine Live
+      </div>
+    </div>
+  </nav>
+
+  <main class="page-wrapper">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>Smart Parking Management System using C Programming</strong> — College C Programming Capstone Project
+      </div>
+      <div>
+        Core Logic: Compiled C Shared Library (`ctypes`) &bull; Web Bridge: Python FastAPI &bull; Persistence: SQLite
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="/static/js/animations.js"></script>
+  <script src="/static/js/dashboard.js"></script>
+  <script src="/static/js/parking.js"></script>
+</body>
+</html>

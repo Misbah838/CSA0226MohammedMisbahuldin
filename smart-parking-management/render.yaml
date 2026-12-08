@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: smart-parking-c-engine
+    runtime: python
+    plan: free
+    buildCommand: bash build.sh
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: PARKING_DB_PATH
+        value: /tmp/smart_parking.db
+      - key: ADMIN_DEMO_USER
+        value: admin
+      - key: ADMIN_DEMO_PASS
+        value: smartpark2026

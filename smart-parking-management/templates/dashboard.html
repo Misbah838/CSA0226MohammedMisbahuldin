@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+{% block content %}
+<div id="dashboard-page-root">
+  <div class="page-header">
+    <div>
+      <div class="page-eyebrow">📊 Real-Time Telemetry</div>
+      <h1 class="page-title">Smart Parking Dashboard</h1>
+      <p class="page-subtitle">Live operational metrics streamed from the compiled C parking engine and SQLite database.</p>
+    </div>
+    <div style="display:flex;align-items:center;gap:0.75rem;">
+      <span id="dash-last-updated" style="font-size:0.82rem;color:var(--text-secondary);">Syncing...</span>
+      <button id="dash-refresh-btn" class="btn btn-secondary btn-sm">↻ Refresh Now</button>
+      <a href="/vehicle-entry" class="btn btn-primary btn-sm">+ Vehicle Entry</a>
+    </div>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">Total Parking Spaces</div>
+      <div id="kpi-total-slots" class="kpi-value">--</div>
+      <div class="kpi-meta">Configurable 30–120 bays</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Available Spaces</div>
+      <div id="kpi-available-slots" class="kpi-value" style="color:#6ee7b7;">--</div>
+      <div class="kpi-meta">Ready for allocation</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Occupied Spaces</div>
+      <div id="kpi-occupied-slots" class="kpi-value" style="color:#fca5a5;">--</div>
+      <div class="kpi-meta">Active parked bays</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Reserved Spaces</div>
+      <div id="kpi-reserved-slots" class="kpi-value" style="color:#fcd34d;">--</div>
+      <div class="kpi-meta">VIP / Pre-booked bays</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Total Vehicles Parked</div>
+      <div id="kpi-vehicles-parked" class="kpi-value">--</div>
+      <div class="kpi-meta">Tracked in C slot array</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Current Occupancy</div>
+      <div id="kpi-occupancy-pct" class="kpi-value">--%</div>
+      <div class="kpi-meta">Active capacity ratio</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Completed Transactions</div>
+      <div id="kpi-transactions-count" class="kpi-value">--</div>
+      <div class="kpi-meta">Simulated exits logged</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Parking Revenue (Simulated)</div>
+      <div id="kpi-total-revenue" class="kpi-value" style="color:#22d3ee;">₹0.00</div>
+      <div class="kpi-meta">Calculated by C fee engine</div>
+    </div>
+  </div>
+
+  <div class="dashboard-split">
+    <div class="glass-card">
+      <div class="card-title">
+        <span>Zone Occupancy Breakdown</span>
+        <a href="/parking-slots" class="btn btn-secondary btn-sm">Open Slot Map</a>
+      </div>
+      <p class="card-desc">Live distribution across Standard, VIP, Two-Wheeler, and EV Charging zones.</p>
+      <div id="zone-breakdown-list">Loading zones...</div>
+    </div>
+
+    <div class="glass-card">
+      <div class="card-title">Active Fleet Breakdown</div>
+      <p class="card-desc">Vehicle categories currently occupying slots.</p>
+      <div class="detail-list">
+        <div class="detail-row"><span>Cars Parked</span><strong id="count-cars">0</strong></div>
+        <div class="detail-row"><span>Bikes Parked</span><strong id="count-bikes">0</strong></div>
+        <div class="detail-row"><span>Electric Vehicles</span><strong id="count-evs">0</strong></div>
+        <div class="detail-row"><span>Maintenance Slots</span><strong id="count-maint">0</strong></div>
+      </div>
+      <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
+        <a href="/vehicle-entry" class="btn btn-primary btn-sm">Park Vehicle</a>
+        <a href="/vehicle-exit" class="btn btn-secondary btn-sm">Exit &amp; Calculate Fee</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="glass-card">
+      <div class="card-title">
+        <span>Currently Parked Vehicles</span>
+        <a href="/vehicle-management" class="btn btn-secondary btn-sm">View All</a>
+      </div>
+      <div class="table-wrap" style="margin-top:0.8rem;">
+        <table>
+          <thead>
+            <tr>
+              <th>Reg No.</th>
+              <th>Type</th>
+              <th>Slot</th>
+              <th>Entry Time</th>
+              <th>Duration</th>
+            </tr>
+          </thead>
+          <tbody id="dash-active-vehicles">
+            <tr><td colspan="5">Loading...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="glass-card">
+      <div class="card-title">
+        <span>Recent Simulated Transactions</span>
+        <a href="/parking-history" class="btn btn-secondary btn-sm">Full History</a>
+      </div>
+      <div class="table-wrap" style="margin-top:0.8rem;">
+        <table>
+          <thead>
+            <tr>
+              <th>Reg No.</th>
+              <th>Type</th>
+              <th>Slot</th>
+              <th>Duration</th>
+              <th>Fee</th>
+            </tr>
+          </thead>
+          <tbody id="dash-recent-transactions">
+            <tr><td colspan="5">Loading...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <div class="page-eyebrow">🅿️ Interactive Bay Map</div>
+    <h1 class="page-title">Parking Slot Visualization</h1>
+    <p class="page-subtitle">Click any parking slot to inspect real-time C engine state, reserve a bay, toggle maintenance, or trigger quick exit.</p>
+  </div>
+  <div style="display:flex;gap:0.65rem;">
+    <button id="refresh-slots-btn" class="btn btn-secondary btn-sm">↻ Refresh Slots</button>
+    <a href="/vehicle-entry" class="btn btn-primary btn-sm">+ Park Vehicle</a>
+  </div>
+</div>
+
+<div class="glass-card" style="margin-bottom:1.4rem;">
+  <div class="filter-bar" style="margin-bottom:0;">
+    <div class="slot-legend">
+      <span class="legend-item"><span class="legend-dot available"></span> Available (<strong id="sum-avail">0</strong>)</span>
+      <span class="legend-item"><span class="legend-dot occupied"></span> Occupied (<strong id="sum-occ">0</strong>)</span>
+      <span class="legend-item"><span class="legend-dot reserved"></span> Reserved (<strong id="sum-res">0</strong>)</span>
+      <span class="legend-item"><span class="legend-dot maintenance"></span> Maintenance (<strong id="sum-maint">0</strong>)</span>
+    </div>
+    <div class="filter-controls">
+      <select id="slot-status-filter" class="form-control" style="width:auto;min-width:150px;">
+        <option value="all">All Statuses</option>
+        <option value="available">Available</option>
+        <option value="occupied">Occupied</option>
+        <option value="reserved">Reserved</option>
+        <option value="maintenance">Maintenance</option>
+      </select>
+      <select id="slot-zone-filter" class="form-control" style="width:auto;min-width:150px;">
+        <option value="all">All Zones</option>
+        <option value="Zone A">Zone A (Standard)</option>
+        <option value="VIP Zone">VIP Zone</option>
+        <option value="Bike Zone">Bike Zone</option>
+        <option value="EV Zone">EV Zone</option>
+      </select>
+    </div>
+  </div>
+</div>
+
+<div id="slots-grid" class="slot-grid">
+  <div class="glass-card">Loading parking slots...</div>
+</div>
+
+<!-- Slot Detail Modal -->
+<div id="slot-detail-modal" class="modal-backdrop">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h3 id="modal-slot-title">Slot Details</h3>
+      <button id="modal-close-btn" class="modal-close" aria-label="Close">×</button>
+    </div>
+    <div id="modal-slot-details" class="detail-list"></div>
+    <div id="modal-slot-actions" style="display:flex;gap:0.65rem;flex-wrap:wrap;justify-content:flex-end;"></div>
+  </div>
+</div>
+{% endblock %}

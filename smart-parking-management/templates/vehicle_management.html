@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <div class="page-eyebrow">🚘 Fleet Directory</div>
+    <h1 class="page-title">Vehicle Management</h1>
+    <p class="page-subtitle">Search and filter parked and exited vehicles, inspect allocated bays, or trigger an instant exit.</p>
+  </div>
+  <span id="veh-count-badge" class="badge badge-cyan">0 records</span>
+</div>
+
+<div class="glass-card" style="margin-bottom:1.4rem;">
+  <div class="form-grid">
+    <div class="form-group">
+      <label for="veh-search">Search Registration or Owner</label>
+      <input id="veh-search" class="form-control" type="text" placeholder="Type registration no. or owner..." />
+    </div>
+    <div class="form-group">
+      <label for="veh-type-filter">Filter by Vehicle Type</label>
+      <select id="veh-type-filter" class="form-control">
+        <option value="all">All Vehicle Types</option>
+        <option value="Car">Car</option>
+        <option value="Bike">Bike</option>
+        <option value="Electric Vehicle">Electric Vehicle</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label for="veh-status-filter">Filter by Parking Status</label>
+      <select id="veh-status-filter" class="form-control">
+        <option value="all">All Statuses</option>
+        <option value="Parked">Currently Parked</option>
+        <option value="Exited">Exited</option>
+      </select>
+    </div>
+  </div>
+</div>
+
+<div class="glass-card">
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Vehicle / Owner</th>
+          <th>Vehicle Type</th>
+          <th>Slot Number</th>
+          <th>Entry Time</th>
+          <th>Duration</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="vehicles-table-body">
+        <tr><td colspan="7">Loading vehicle records...</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
